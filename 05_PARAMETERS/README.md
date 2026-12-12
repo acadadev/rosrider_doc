@@ -153,7 +153,7 @@ __Chassis Geometry__
 These parameters define the physical dimensions of the robot base, essential for converting wheel velocities into robot velocities (inverse kinematics).
 
   - `WHEEL_DIA` This parameter acts as the scalar for converting rotational motion (motor RPM or encoder ticks) into linear displacement. It is fundamental to the odometry calculation, defining the wheel circumference `C = 𝜋 * D`
-  - `BASE_WIDTH` Used to calculate the robot's angular velocity (ω) and turning radius (𝑅). A smaller base width results in faster rotation for the same wheel speed differential.
+  - `BASE_WIDTH` Used to calculate the robot's angular velocity (ω) and turning radius (𝑅). A smaller base width results in faster rotation for the same wheel speed differential. It can be changed while the driver runs (`ros2 param set /rosrider_node BASE_WIDTH 0.115`): the driver uses the new value at once, for odometry and for turning a `cmd_vel` turn rate into wheel speeds. In PID mode the board only stores it. Change it with the robot standing; a `param set` lasts the session, so to keep the value put it in the robot's parameter file.
 
 __Control Limits__
 
